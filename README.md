@@ -6,7 +6,11 @@ Created: Fri Jun 20 14:54:56 UTC 2025
 
 ### API
 
-#### Send Notification
+#### Send Notification (disabled)
+
+> Disabled on 2026-12-26 and now returns 410. It was not in use, and it let anyone
+> send a message to every connected screen without a key. See the note in
+> `server.js` for how to bring it back safely.
 
 - **Endpoint**: `POST /notify`
 - **Content-Type**: `application/json`

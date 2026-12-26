@@ -60,24 +60,12 @@ io.on("connection", (socket) => {
 });
 
 // REST API endpoints
+// Disabled on 2026-12-26: it was not in use, and it let anyone on the internet
+// send a message to every connected screen without a key. To bring it back,
+// broadcast req.body with io.emit("notification", req.body) and protect the
+// route with validateApiKey (below).
 app.post("/notify", (req, res) => {
-  const notification = req.body;
-
-  try {
-    // Broadcast notification to all connected clients
-    io.emit("notification", notification);
-
-    res.status(200).json({
-      message: "Notification sent successfully",
-      recipients: io.engine.clientsCount
-    });
-  } catch (error) {
-    console.error("Error sending notification:", error);
-    res.status(500).json({
-      error: "Failed to send notification",
-      message: error.message
-    });
-  }
+  res.status(410).json({ error: "Notifications are disabled" });
 });
 
 // Health check endpoint
